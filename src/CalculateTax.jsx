@@ -70,45 +70,73 @@ function CalculateTax() {
     setTotalBill(totalBill + fineAmount);
   };
 
+  const handleReset = () => {
+    setBaseTariff(0);
+    setAdvanceAmount(0);
+    setPaymentDate("");
+    setLastDate("");
+    setTotalTax(0);
+    setDiscount(0);
+    setTotalBill(0);
+    setFine(0);
+    setHouseTax(0);
+    setDrainageTax(0);
+    setMaintenanceTax(0);
+  };
+
   return (
     <div className="card">
-      <form onSubmit={handleSubmit}>
-        <label>Base Tariff: </label>
-        <input
-          type="number"
-          value={baseTariff}
-          onChange={(e) => setBaseTariff(Number(e.target.value))}
-        />
-        <br />
+      <form onSubmit={handleSubmit} className="form-container">
+        <div className="form-group">
+          <label>Base Tariff:</label>
+          <input
+            type="number"
+            value={baseTariff}
+            onChange={(e) => setBaseTariff(Number(e.target.value))}
+          />
+        </div>
 
-        <label>Advance Amount: </label>
-        <input
-          type="number"
-          value={advanceAmount}
-          onChange={(e) => setAdvanceAmount(Number(e.target.value))}
-        />
-        <br />
+        <div className="form-group">
+          <label>Advance Amount:</label>
+          <input
+            type="number"
+            value={advanceAmount}
+            onChange={(e) => setAdvanceAmount(Number(e.target.value))}
+          />
+        </div>
 
-        <label>Payment Date: </label>
-        <input
-          type="date"
-          value={paymentDate}
-          onChange={(e) => setPaymentDate(e.target.value)}
-        />
-        <br />
+        <div className="form-group">
+          <label>Payment Date:</label>
+          <input
+            type="date"
+            value={paymentDate}
+            onChange={(e) => setPaymentDate(e.target.value)}
+          />
+        </div>
 
-        <label>Last Date of Payment: </label>
-        <input
-          type="date"
-          value={lastDate}
-          onChange={(e) => setLastDate(e.target.value)}
-        />
-        <br />
+        <div className="form-group">
+          <label>Last Date of Payment:</label>
+          <input
+            type="date"
+            value={lastDate}
+            onChange={(e) => setLastDate(e.target.value)}
+          />
+        </div>
 
-        <button type="submit">Calculate Total Tax</button>
+        <div className="button-group">
+          <button type="submit">Calculate Total Tax</button>
+          <button type="button" onClick={handleCheckDiscount}>
+            Check Discount
+          </button>
+          <button type="button" onClick={handleCheckPayment}>
+            Check Payment
+          </button>
+          <button type="button" className="reset" onClick={handleReset}>
+            Reset
+          </button>
+        </div>
       </form>
 
-      {/* Show Report */}
       {totalTax !== 0 && (
         <Report
           baseTariff={baseTariff}
@@ -119,14 +147,11 @@ function CalculateTax() {
         />
       )}
 
-      {/* Buttons */}
-      <button onClick={handleCheckDiscount}>Check Discount</button>
-      {discount !== 0 && <p>Discount: {discount.toFixed(2)}</p>}
-
-      <button onClick={handleCheckPayment}>Check Payment</button>
-      {fine !== 0 && <p>Fine: {fine.toFixed(2)}</p>}
-
-      {totalBill !== 0 && <h3>Total Bill Amount: {totalBill.toFixed(2)}</h3>}
+      <div className="results">
+        {discount !== 0 && <p>💰 Discount: {discount.toFixed(2)}</p>}
+        {fine !== 0 && <p>⚠️ Fine: {fine.toFixed(2)}</p>}
+        {totalBill !== 0 && <h3>✅ Total Bill Amount: {totalBill.toFixed(2)}</h3>}
+      </div>
     </div>
   );
 }

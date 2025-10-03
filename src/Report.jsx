@@ -3,7 +3,7 @@ import React from "react";
 function Report({ baseTariff, houseTax, drainageTax, maintenanceTax, totalTax }) {
   return (
     <div className="report">
-      <h3>Tax Report</h3>
+      <h3>📋 Tax Report</h3>
       <p>Base Tariff: {baseTariff}</p>
       <p>House Tax: {houseTax.toFixed(2)}</p>
       <p>Drainage Tax: {drainageTax.toFixed(2)}</p>
